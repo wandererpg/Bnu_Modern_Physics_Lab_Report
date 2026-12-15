@@ -31,7 +31,7 @@ for _s in (sys.stdout, sys.stderr):
         pass
 
 LAB_SECTIONS = ["引言", "原理", "结果与分析讨论", "实验总结", "参考文献"]
-PREVIEW_SECTIONS = ["实验目的", "实验原理", "实验仪器", "实验方法", "实验内容"]
+PREVIEW_SECTIONS = ["实验目的", "实验原理", "实验方法", "实验内容"]
 
 ENVS = {"figure": r"\\begin\{figure\*?\}(.*?)\\end\{figure\*?\}",
         "table": r"\\begin\{table\*?\}(.*?)\\end\{table\*?\}"}
@@ -108,11 +108,7 @@ def n_columns(spec):
 
 
 def table_width_em(block, ncol):
-    """估算自然宽度（em）：各列最宽单元格 + 内边距。
-
-    必须从 tabular 表体开始量：环境前缀（[htbp]、\centering、\caption、列规格）会被
-    并入第一行第一列，虚增一倍以上（实测 49 em 被算成 99 em）。
-    """
+    """从 tabular 表体估算各列最宽单元格与内边距之和，排除题注和列规格。"""
     body = block
     m = re.search(r"\\begin\{tabular\*?\}", block)
     if m:
@@ -355,8 +351,7 @@ def check_file(path, kind, strict):
     if pp:
         shown = "；".join("L%d %s" % (ln, frag) for ln, frag in pp[:4])
         more = "，另有 %d 处" % (len(pp) - 4) if len(pp) > 4 else ""
-        warns.append("%s: 行文出现括号 %d 处（%s%s）——请改写为逗号从句或「见表 X」"
-                     "「第一，…」「单位为 …」这类写法；公式分组括号与 \\eqref 编号不计"
+        warns.append("%s: 检查括号 %d 处（%s%s）。旁注并入正文，摘要英文名和子图编号可保留。"
                      % (name, len(pp), shown, more))
 
     # 3c) reference order: only equations must be introduced before being cited
@@ -395,7 +390,7 @@ def check_file(path, kind, strict):
             if env == "table":
                 nrow = len(re.findall(r"\\\\", b))
                 if nrow > 20:
-                    warns.append("%s: 第 %d 个表格约 %d 行（>20），建议拆分或移入附录" % (name, i, nrow))
+                    warns.append("%s: 第 %d 个表格约 %d 行（>20），请拆分或节选，完整数据留在本地" % (name, i, nrow))
 
     # 3e) 表格几何守卫：列数 / 自然宽度 / 长小数
     #     ENVS 的正则只捕获环境内容，看不到 \begin{table*} 标记，故单独扫描一次。

@@ -24,8 +24,8 @@
     {
       "path": "AGENT.md",
       "source": "AGENT.md",
-      "bytes": 1274,
-      "sha256": "70804c29853f8b9bfd7c0a9d831834159ea6d74505075fe9c168ef1026b1b813"
+      "bytes": 124,
+      "sha256": "803bd215d66c43d334295484d025bbe67d8a207cc5329d14ce5f2de37d3b6e12"
     },
     {
       "path": "LICENSE",
@@ -36,38 +36,38 @@
     {
       "path": "README.md",
       "source": "README.md",
-      "bytes": 10533,
-      "sha256": "241b3e3e4ed8e0170d4d1d07c81a56465aa3a7e9622e029db5cad03ae15c3c0c"
+      "bytes": 2143,
+      "sha256": "6276bd9e53d2c95d274c4038b39254126481bf44c983929c3477ca69069d009a"
     },
     {
       "path": "START_HERE.md",
       "source": "skills/Lab_Workflow_Generator/assets/agent_bundle/START_HERE.md",
-      "bytes": 6082,
-      "sha256": "fee0ec3649ad278ed861cc41b4d121a5fb11bc84c434cdfa558830d52b86fc58"
+      "bytes": 444,
+      "sha256": "6a3d672758e136e46fe9d75fa5be6296d735a168da69e9ab0e0d580b575cb996"
     },
     {
       "path": "THIRD_PARTY.md",
       "source": "skills/THIRD_PARTY.md",
-      "bytes": 3311,
-      "sha256": "3ed5392e1c902d2bfde0fb9598cacd1df072a846c840c5b6851f749df2a26f82"
+      "bytes": 3231,
+      "sha256": "731c98ee6bdb38b50b95d6579a696b85d342c78bd2123bba8c7838d859a3ad80"
     },
     {
       "path": "agents.md",
       "source": "agents.md",
-      "bytes": 5667,
-      "sha256": "957a0cbb70be9ae6149082b10b0a7188cad9edf4612acb7cb4bea5af37a844dc"
+      "bytes": 1766,
+      "sha256": "d9df4183dcf736e9d65fe9011c54a3e60ee15be5772ce533dd5141a450fb3530"
     },
     {
       "path": "preview.md",
       "source": "preview.md",
-      "bytes": 8142,
-      "sha256": "c07e113a4df689e435c3610107f22aa06473b13899cc472d46fea90cab56eb63"
+      "bytes": 1409,
+      "sha256": "fffde7c60aeb70760f4f7d919295af37376176715513fd8900c3f2a011d662f9"
     },
     {
       "path": "report.md",
       "source": "report.md",
-      "bytes": 36295,
-      "sha256": "78ad6235fdeca73b7f029078d7b168a46e21ef3f964d51625ad9dbc2653812ba"
+      "bytes": 7453,
+      "sha256": "a4250e9a5ac6e226960cd2ee11df8d4308e97d973ea222f006a11438229e88ec"
     },
     {
       "path": "skills/Lab_Workflow_Generator/assets/aps_template/LICENSE",
@@ -180,8 +180,8 @@
     {
       "path": "skills/Lab_Workflow_Generator/assets/report_templates/README.md",
       "source": "skills/Lab_Workflow_Generator/assets/report_templates/README.md",
-      "bytes": 3929,
-      "sha256": "77970dbb8bafa075dd3d347d16b70bbb1cb9889e0b4d064dfe12e0f64af8f40d"
+      "bytes": 1255,
+      "sha256": "0a4e6859f3abc039dde71d0d1f6d9520a80a31db02fa9db892cdbd86fb97d8c1"
     },
     {
       "path": "skills/Lab_Workflow_Generator/assets/report_templates/SOURCES.md",
@@ -228,8 +228,8 @@
     {
       "path": "skills/Lab_Workflow_Generator/assets/report_templates/registry.json",
       "source": "skills/Lab_Workflow_Generator/assets/report_templates/registry.json",
-      "bytes": 4677,
-      "sha256": "1b4a4e44fa383f3396fb6e7e9b9ac018d0f71504ddd7cf090cb06a4b27c572df"
+      "bytes": 4049,
+      "sha256": "bc8dfbe9d26d0c03db15e7a83603cb9d64417259ac7bc4ea3303ba2f3c4c8b67"
     },
     {
       "path": "skills/Lab_Workflow_Generator/assets/report_templates/template_01_thu.tex",
@@ -276,8 +276,8 @@
     {
       "path": "skills/Lab_Workflow_Generator/assets/scaffold_template/data_README.md",
       "source": "skills/Lab_Workflow_Generator/assets/scaffold_template/data_README.md",
-      "bytes": 1422,
-      "sha256": "f309d5750795427aab3731235656e0436875acaf15d861d5007330afdd1eef83"
+      "bytes": 464,
+      "sha256": "bfab33c5c6eb99e4d157710be890e78466e2c16c59b5748f1d096361691a3b32"
     },
     {
       "path": "skills/Lab_Workflow_Generator/assets/scaffold_template/report_frontmatter_thu.tex",
@@ -306,26 +306,26 @@
     {
       "path": "skills/Lab_Workflow_Generator/references/agents.md",
       "source": "agents.md",
-      "bytes": 5667,
-      "sha256": "957a0cbb70be9ae6149082b10b0a7188cad9edf4612acb7cb4bea5af37a844dc"
+      "bytes": 1766,
+      "sha256": "d9df4183dcf736e9d65fe9011c54a3e60ee15be5772ce533dd5141a450fb3530"
     },
     {
       "path": "skills/Lab_Workflow_Generator/references/preview.md",
       "source": "preview.md",
-      "bytes": 8142,
-      "sha256": "c07e113a4df689e435c3610107f22aa06473b13899cc472d46fea90cab56eb63"
+      "bytes": 1409,
+      "sha256": "fffde7c60aeb70760f4f7d919295af37376176715513fd8900c3f2a011d662f9"
     },
     {
       "path": "skills/Lab_Workflow_Generator/references/report.md",
       "source": "report.md",
-      "bytes": 36295,
-      "sha256": "78ad6235fdeca73b7f029078d7b168a46e21ef3f964d51625ad9dbc2653812ba"
+      "bytes": 7453,
+      "sha256": "a4250e9a5ac6e226960cd2ee11df8d4308e97d973ea222f006a11438229e88ec"
     },
     {
       "path": "skills/Lab_Workflow_Generator/references/运行规范.md",
       "source": "运行规范.md",
-      "bytes": 3177,
-      "sha256": "4c99f858ddf08d203614ce3244998dbf4054a009ae811153ac526c010d3d5953"
+      "bytes": 1629,
+      "sha256": "bd133f1dd41811a75e23405ba13ddcf2c922bb24a12f8518f7f7709cde4b38ba"
     },
     {
       "path": "skills/Lab_Workflow_Generator/scripts/check_float_distance.py",
@@ -336,50 +336,50 @@
     {
       "path": "skills/Lab_Workflow_Generator/scripts/check_inline_distance.py",
       "source": "skills/Lab_Workflow_Generator/scripts/check_inline_distance.py",
-      "bytes": 5334,
-      "sha256": "ea3838f82f118848c7ab80f7b9e27d34134a4b99f87bf4752021b800240f78e3"
+      "bytes": 4550,
+      "sha256": "54f7b1f0db9666c9fd20db72b1b287a73bd12dafe59d3cdcd5d6412c93ad43d7"
     },
     {
       "path": "skills/Lab_Workflow_Generator/scripts/check_pdf_geometry.py",
       "source": "skills/Lab_Workflow_Generator/scripts/check_pdf_geometry.py",
-      "bytes": 18801,
-      "sha256": "681f70ff84e8853ac71b6bbc93313a833ca0ae390b8f6125332fd7f177c0c154"
+      "bytes": 18109,
+      "sha256": "b627d2516b332cc89f28c39800920e80d7cd4841d86ef7f8eca4879b38635185"
     },
     {
       "path": "skills/Lab_Workflow_Generator/scripts/check_report_tex.py",
       "source": "skills/Lab_Workflow_Generator/scripts/check_report_tex.py",
-      "bytes": 21346,
-      "sha256": "21fa75fa025964d2f2b8fb93b1fa306fec1f94219c09f407e3c0766fa2985c7c"
+      "bytes": 21071,
+      "sha256": "17a0d23974541f6d468ec3fea21c791bd3e231b57f2de6a6519d3333ecf3b76a"
     },
     {
       "path": "skills/Lab_Workflow_Generator/scripts/make_data_tables.py",
       "source": "skills/Lab_Workflow_Generator/scripts/make_data_tables.py",
-      "bytes": 21082,
-      "sha256": "27fe8afd4a0bc8d7974d461593f13d31de015399b3bc157d23acbcea6d9e1e98"
+      "bytes": 21100,
+      "sha256": "30145d7550f0ebe1771062109ef4b0e17dd77fdceaf1b114a2a7e4fbf36c60e3"
     },
     {
       "path": "skills/Lab_Workflow_Generator/scripts/run_lab_workflow.py",
       "source": "skills/Lab_Workflow_Generator/scripts/run_lab_workflow.py",
-      "bytes": 24408,
-      "sha256": "c8e8a875398cf167c8716fa6acd5412b3ee8dce6bd5833fe07fa6fe02d334301"
+      "bytes": 23189,
+      "sha256": "58c1e3ad0d92372d325f8faf6c3b4fa11eb8b9205954982cac239624a4bf0073"
     },
     {
       "path": "skills/Lab_Workflow_Generator/scripts/select_report_template.py",
       "source": "skills/Lab_Workflow_Generator/scripts/select_report_template.py",
-      "bytes": 11111,
-      "sha256": "eab6423da3464e3079def5cbcd30a625cc9d193873badfe26ff6ee0596ab2c21"
+      "bytes": 10306,
+      "sha256": "ea25b4ba1084d941680817cbb158e3b1f5864f5e29f388d459dd75a652df5036"
     },
     {
       "path": "skills/README.md",
       "source": "skills/Lab_Workflow_Generator/assets/agent_bundle/skills_README.md",
-      "bytes": 2379,
-      "sha256": "57be572f92de96c394458cd01afba725ab490090ca455c97df96524a7a0255fc"
+      "bytes": 880,
+      "sha256": "673025d4a1d4991310821669c11eb9e0f9d31fb67589615e608457b2d54be9dd"
     },
     {
       "path": "运行规范.md",
       "source": "运行规范.md",
-      "bytes": 3177,
-      "sha256": "4c99f858ddf08d203614ce3244998dbf4054a009ae811153ac526c010d3d5953"
+      "bytes": 1629,
+      "sha256": "bd133f1dd41811a75e23405ba13ddcf2c922bb24a12f8518f7f7709cde4b38ba"
     }
   ]
 }

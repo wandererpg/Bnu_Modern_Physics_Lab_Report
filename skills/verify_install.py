@@ -13,7 +13,6 @@
 """
 import argparse
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -171,7 +170,8 @@ def check_skills(skills_dir):
                "check_inline_distance.py", "init_workspace.py", "ocr_lecture.py",
                "select_report_template.py"]
         miss = [s for s in scripts if not os.path.isfile(os.path.join(wf, "scripts", s))]
-        assets = ["references/report.md", "assets/report_templates/registry.json",
+        assets = ["references/report.md", "references/preview.md", "references/运行规范.md",
+                  "references/agents.md", "assets/report_templates/registry.json",
                   "assets/report_templates/template_01_thu.tex",
                   "assets/report_templates/template_02_physical_review.tex",
                   "assets/report_templates/template_03_nature.tex",
@@ -180,25 +180,17 @@ def check_skills(skills_dir):
                   "assets/report_templates/template_06_he_ne.tex",
                   "assets/minimal_latex/main.tex", "assets/minimal_latex/build.ps1"]
         miss += [a for a in assets if not os.path.isfile(os.path.join(wf, *a.split("/")))]
-        ver = "?"
-        try:
-            with open(os.path.join(wf, "SKILL.md"), encoding="utf-8") as fh:
-                m = re.search(r"^version:\s*(\S+)", fh.read(), re.M)
-                ver = m.group(1) if m else "?"
-        except OSError:
-            pass
         if miss:
-            add("FAIL", "Lab_Workflow_Generator v%s 文件不齐" % ver, "缺：" + "、".join(miss))
+            add("FAIL", "Lab_Workflow_Generator 文件不齐", "缺：" + "、".join(miss))
         else:
-            add("PASS", "Lab_Workflow_Generator v%s（9 脚本 + 五套报告模板资产齐全）" % ver, where)
+            add("PASS", "Lab_Workflow_Generator（脚本、规范和六种报告模板）", where)
 
     core = find_skill("advanced_lab_report_gen", skills_dir)
     if not core:
-        add("FAIL", "未找到 advanced_lab_report_gen", "文本核心缺失，正文规则无法加载")
+        add("FAIL", "未找到写作技能 advanced_lab_report_gen")
     else:
         where = "已安装" if core.startswith(os.path.abspath(skills_dir)) else "使用包内副本（未安装）"
-        size = os.path.getsize(os.path.join(core, "SKILL.md"))
-        add("PASS", "advanced_lab_report_gen（SKILL.md %.0f KB）" % (size / 1024.0), where)
+        add("PASS", "advanced_lab_report_gen", where)
     return wf
 
 
@@ -308,9 +300,9 @@ def main():
     if fails:
         print("存在 FAIL —— 按上面的提示处理后重跑本脚本。")
     elif warns:
-        print("环境可用（WARN 项按需处理）。建议再跑一次 --demo 验证端到端。")
+        print("自检完成，请核对警告项。")
     else:
-        print("ALL PASS —— 可以开始用了：把讲义放进实验目录，在会话里 /build_lab。")
+        print("环境与文件自检通过。")
     print("=" * 72)
     return 1 if fails else 0
 

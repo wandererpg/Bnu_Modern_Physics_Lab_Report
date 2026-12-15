@@ -1,16 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Install or select a report layout without generating experimental content.
-
-Examples:
-  python select_report_template.py --list-templates
-  python select_report_template.py --workspace . --experiment "实验标题" --template 01
-  python select_report_template.py --workspace "实验标题" --template 01
-
-The generated lab_report.tex is managed by a recorded SHA-256. User-edited or
-legacy master files require an explicit AI migration; this script never replaces
-them. The six current layouts keep information and body in a single source each.
-"""
+"""为新报告安装选定的模板。已手改的源稿需要单独迁移。"""
 
 import argparse
 import hashlib
@@ -42,7 +32,7 @@ def load_registry(asset_root: Path | None = None) -> dict:
     root = Path(asset_root) if asset_root is not None else TEMPLATE_ASSETS
     registry = _read_json(root / "registry.json")
     if not isinstance(registry, dict) or not isinstance(registry.get("templates"), list):
-        raise TemplateSelectionError("registry.json 必须包含 templates 列表和 default 编号。")
+        raise TemplateSelectionError("registry.json 必须包含 templates 列表。")
     entries = registry["templates"]
     identifiers = set()
     for entry in entries:
@@ -62,7 +52,7 @@ def load_registry(asset_root: Path | None = None) -> dict:
 def resolve_template(registry: dict, requested: str | None = None) -> dict:
     if requested is None:
         raise TemplateSelectionError(
-            "制作新报告前须先询问用户选择模板 01–06。请先用 --list-templates 查看，再明确传入 --template；无静默默认。"
+            "新实验报告需要指定 --template 01–06。用 --list-templates 查看选项。"
         )
     key = str(requested).strip().casefold()
     if key.isdigit():
@@ -83,10 +73,7 @@ def resolve_template(registry: dict, requested: str | None = None) -> dict:
 def list_templates(asset_root: Path | None = None) -> None:
     registry = load_registry(asset_root)
     for entry in registry["templates"]:
-        default = "（默认）" if entry["id"] == registry["default"] else ""
-        aliases = "、".join(entry.get("aliases", []))
-        print(f"{entry['id']}  {entry['name']}{default}" + (f"；别名：{aliases}" if aliases else ""))
-        print(f"    {entry.get('description', '')}")
+        print(f"{entry['id']}  {entry['name']}  {entry.get('description', '')}")
 
 
 def read_selection(lab_dir: Path) -> dict | None:
@@ -153,7 +140,7 @@ def install_report_template(lab_dir: Path, template: str | None = None,
             print(f"[template] 保留{reason}：{master}；迁移版式须先完整保留正文与数据。")
             return selection
         raise TemplateSelectionError(
-            f"拒绝以空骨架覆盖{reason}：{master}。请先由 AI 审查并迁移正文、信息、文献和数据。"
+            f"拒绝以空骨架覆盖{reason}：{master}。维护旧稿请直接编辑源文件，换版前备份并迁移内容。"
         )
     if existing_hash is not None and selection is not None and template is None:
         # Maintenance must reuse the installed source, never regenerate its title/body.
@@ -217,8 +204,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", default=".", help="实验目录；配合 --experiment 可传工作区根目录")
     parser.add_argument("--experiment", help="工作区根目录下的实验名称")
-    parser.add_argument("--template", help="模板 01–06 或注册别名；新报告必须先询问并明确选择，既有报告沿用记录")
-    parser.add_argument("--list-templates", action="store_true", help="列出模板编号、名称和别名后退出")
+    parser.add_argument("--template", help="新建实验报告所选的模板编号 01–06 或别名")
+    parser.add_argument("--list-templates", action="store_true", help="列出模板编号、名称和版式后退出")
     args = parser.parse_args()
     try:
         if args.list_templates:

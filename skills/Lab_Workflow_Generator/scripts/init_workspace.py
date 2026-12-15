@@ -1,28 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Bootstrap a *lean* lab workspace: one folder per experiment, nothing else.
-
-Visible layout (deliberately minimal — users only ever touch these):
-
-    <workspace>/
-      <实验标题>/                # 讲义内部标题
-        <实验标题>.pdf           # 讲义
-        data/                    # ← 把实验数据丢这里（CSV/Excel/图片/txt）
-        preview_report/          # 预习报告（纯内容）
-        lab_report/              # 实验报告（所选稳定模板主文件，单文件填写）
-
-Working sub-directories (figures/ scripts/ tables/ build/) are created later by
-`run_lab_workflow.py` when generation actually starts.
-
-Usage:
-  python init_workspace.py --workspace D:\lab_work --lectures D:\lectures
-  python init_workspace.py --workspace D:\lab_work --experiments "塞曼效应,液晶物性"
-  python init_workspace.py --workspace D:\lab_work --lectures . --title-map titles.json
-
-`titles.json` maps a lecture file name to its true title, for scans that carry no
-text layer (e.g. {"unpub_1234.pdf": "干涉滤光片的镀制"}).
-Idempotent: existing files are kept unless --force.
-"""
+"""按讲义或实验标题批量建稿。同一批使用相同的已选模板。"""
 import argparse
 import json
 import os
@@ -100,11 +78,11 @@ def ship_files(exp: Path, template: str | None = None) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--workspace", help="工作区根目录（初始化实验时必填）")
-    ap.add_argument("--lectures", help="folder of lecture PDFs (batch mode)")
-    ap.add_argument("--experiments", help="comma-separated experiment folder names")
-    ap.add_argument("--title-map", help="JSON {lecture_filename: title} for scanned lectures")
-    ap.add_argument("--force", action="store_true", help="overwrite an existing lecture PDF")
-    ap.add_argument("--template", help="模板 01–06 或注册别名；新报告先询问并明确选择，已有报告沿用记录")
+    ap.add_argument("--lectures", help="讲义 PDF 目录")
+    ap.add_argument("--experiments", help="实验标题，多个用英文逗号分隔")
+    ap.add_argument("--title-map", help="讲义文件名到实验标题的 JSON 映射文件")
+    ap.add_argument("--force", action="store_true", help="覆盖同名讲义 PDF")
+    ap.add_argument("--template", help="本批新实验报告已选定的模板编号 01–06 或别名")
     ap.add_argument("--list-templates", action="store_true", help="列出模板后退出，不创建工作区")
     a = ap.parse_args()
     if a.list_templates:
@@ -136,7 +114,7 @@ def main() -> int:
         for name in [s.strip() for s in a.experiments.split(",") if s.strip()]:
             jobs.append((safe_title(name), None, True))
     if not jobs:
-        print("[init] nothing to do: pass --lectures and/or --experiments")
+        print("[init] 请通过 --lectures 或 --experiments 指定实验")
         return 2
 
     scans = []
@@ -158,7 +136,7 @@ def main() -> int:
             if not ok:
                 scans.append((title, pdf.name))
         else:
-            print("[init] %-30s (lecture not supplied; 把讲义放进该文件夹)" % title)
+            print("[init] %-30s (请将讲义放进该文件夹)" % title)
 
     print("\n[init] workspace: %s" % ws)
     for d in sorted(p.name for p in ws.iterdir() if p.is_dir()):
@@ -168,8 +146,7 @@ def main() -> int:
         for t, f in scans:
             print("  %s   <- %s" % (t, f))
         print("  可用 --title-map 指定正确标题，例如 {\"%s\": \"干涉滤光片的镀制\"}" % scans[0][1])
-    print("\n[init] 下一步：把数据放进 <实验>/data/，然后在该实验文件夹下运行：")
-    print("  <python> <skill>/scripts/run_lab_workflow.py --workspace . --stage all")
+    print("\n[init] 原始记录放入 <实验>/data/。填写正文后执行 check 和 compile。")
     return 0
 
 

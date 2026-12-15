@@ -20,7 +20,7 @@
 | 位置 | `skills/Lab_Workflow_Generator/assets/aps_template/`（`physics_report.sty`、`acta_physica_sinica.bst/.dbj`、`template.tex/.pdf` 等） |
 | 出处 | "LaTeX Template for ActaPhysicaSinica"，作者 Ddddavid（见该目录 `README.md`） |
 | 许可 | **MIT License**，Copyright (c) 2022 Ddddavid（见 `assets/aps_template/LICENSE`） |
-| 说明 | 本包中作为**备选**模板；默认模板是清华 `thuemp` |
+| 说明 | 保留供旧稿参考，现行六种模板无默认选项 |
 
 ## 3. 校徽图片
 
@@ -32,7 +32,7 @@
 
 ## 4. 可选（**未随包分发**）的第三方 Skill
 
-本流水线**不依赖**它们的代码，仅在其 SKILL.md 中被引为"约定/思维"参考。按需自行安装：
+以下工具仅为旧版参考，现行流程不依赖它们。
 
 | Skill | 出处 | 安装 |
 | --- | --- | --- |
@@ -51,6 +51,6 @@
 
 - [ ] 替换 `TempExample.tex` / `template.tex` 中的示例学号与邮箱
 - [ ] 确认 `thuemp` 模板的授权情况（或替换为自己学校的模板）
-- [ ] 若删改校徽素材，确认模板仍能编译（`bnu_logo.png` 未被模板引用）
+- [ ] 若删改校徽素材，核对 `bnu_logo.png` 的引用并验证编译
 - [ ] 不要把自己的实验工作区（含真实姓名/学号/数据）一起打进分享包
 - [ ] 保留本文件与各目录下的 `LICENSE`/`README.md`

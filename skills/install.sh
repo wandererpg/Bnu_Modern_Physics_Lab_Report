@@ -66,6 +66,5 @@ echo
 echo "下一步："
 echo "  1) 新开一个会话（Skill 列表在会话启动时加载）；"
 echo "  2) 自检环境： python3 \"${PKG_ROOT}/verify_install.py\" --skills-dir \"${SKILLS_DIR}\""
-echo "  3) 端到端冒烟测试： python3 \"${PKG_ROOT}/verify_install.py\" --demo"
 echo
 echo "安装完成：${installed} 个 Skill。"

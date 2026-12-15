@@ -13,7 +13,7 @@ skills/
 │   └── assets/                   # 01—06六种正式模板、独立分项诊断、标识和脚手架
 ├── advanced_lab_report_gen/
 │   ├── SKILL.md
-│   ├── training_output/          # 文本核心引用的脱敏规则和知识资源
+│   ├── training_output/          # 可选的历史样本分析和术语资料
 │   ├── docs/
 │   ├── README.md
 │   └── LICENSE
@@ -45,25 +45,7 @@ GitHub 仓库可保留根目录通用规范与 `agent_report_bundle/`，帮助�
 
 ## 使用者需要的环境
 
-- Python 3.11 或更高，与 `verify_install.py` 的最低版本检查一致。
-- 安装 `requirements.txt` 中的 Python 库。读取 Excel 时按需安装 `openpyxl`；扫描讲义需要 OCR 时按需安装 `rapidocr-onnxruntime`。
-模板选择仅针对本份/本次报告；其他实验曾选过的样式不得自动套用。用户明确要求沿用上一份样式时可沿用；新实验没有本次选择则重新列六种供用户选择。
-
-- 另行安装含 XeLaTeX、ctex、Fandol 和 Latin Modern 的 TeX 发行版。新报告先询问用户并调用所选01—06模板，无文献库时不要求 BibTeX；实际使用真实 .bib 库时再安装相应文献工具和样式。Python 安装器不会自动提供这些系统组件。
-- 使用依赖 Poppler 的文本提取或预览步骤时，安装 `pdftotext`、`pdftoppm` 并加入可执行程序搜索路径。
-- `lab-assist` 与 `lab-report-writer` 未随包分发。内置编排脚本不导入其代码，但旧版文本核心仍有调用它们的步骤；如采用那些步骤，需另行安装相应 Skill，或明确改用内置 LaTeX 编排流程。不能承诺任意旧分支均能脱离它们运行。
-
-在解压后的 `skills/` 目录中执行：
-
-```powershell
-python -m pip install -r requirements.txt
-powershell -ExecutionPolicy Bypass -File .\install.ps1
-python .\verify_install.py
-```
-
-macOS / Linux 使用 `python3` 并运行 `bash ./install.sh`。安装器将两个 Skill 复制到用户的 `~/.codex/skills/`，保留已有目录，覆盖方式见 `INSTALL.md`。安装后新开会话。
-
-当前仓库不附实验示例数据，`--demo` 会提示缺少示例并跳过；环境自检通过不代表已经完成真实报告的端到端验收。
+依赖、安装命令和自检见[安装说明](INSTALL.md)。分发前用独立目录试装，核对两个技能和所需资源。
 
 ## 不应上传什么
 

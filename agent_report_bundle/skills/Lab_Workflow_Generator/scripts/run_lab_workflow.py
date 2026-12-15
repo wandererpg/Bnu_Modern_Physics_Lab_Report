@@ -1,28 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Lab Workflow Generator - deterministic runner.
-
-Roles:
-  - scaffold : create the per-experiment directory skeleton
-  - status   : print a data/script/tex inventory
-  - plots    : run lab_report/scripts/generate_plots.py
-  - tables   : render lab_report/data/*.csv into tables/*.tex (width-fitted)
-  - check    : static .tex checks (captions, refs, sections, table geometry)
-  - compile  : compile preview.tex and lab_report.tex (xelatex x2) and copy PDFs,
-               then measure the built PDF for clipping/bleeding/overlaps
-  - all      : scaffold -> status -> plots (if script) -> tables -> check -> compile
-
-Text generation (.tex prose) is performed by the Lab_Workflow_Generator Skill
-(which delegates writing rules to advanced_lab_report_gen). This script only
-handles deterministic steps.
-
-Usage examples:
-  python run_lab_workflow.py --experiment 塞曼效应
-  python run_lab_workflow.py --experiment 塞曼效应 --stage plots
-  python run_lab_workflow.py --experiment 塞曼效应 --stage tables
-  python run_lab_workflow.py --experiment 塞曼效应 --stage check
-"""
+"""管理实验目录、图表、源码检查和 PDF 编译。正文由作者或 Agent 填写。"""
 
 import argparse
 import hashlib
@@ -69,7 +47,7 @@ def experiment_dir(ws: Path, name: str) -> Path:
       2. root-level: <ws>/<实验标题>/                      (current convention)
       3. legacy    : <ws>/experiments/<实验标题>/           (still supported)
     """
-    if ws.name == name and (ws / "lab_report").is_dir():
+    if ws.name == name and any((ws / sub).is_dir() for sub in ("lab_report", "preview_report")):
         return ws
     root_level = ws / name
     legacy = ws / "experiments" / name
@@ -92,6 +70,10 @@ def preview_tex(exp: Path) -> Path | None:
 def lab_tex(exp: Path) -> Path | None:
     p = exp / "lab_report" / "lab_report.tex"
     return p if p.exists() else None
+
+
+def report_sources(exp: Path) -> list[Path]:
+    return [p for p in (preview_tex(exp), lab_tex(exp)) if p is not None]
 
 
 def scaffold(ws: Path, name: str, template: str | None = None) -> Path:
@@ -163,21 +145,21 @@ def status(exp: Path) -> None:
     up = list((exp / "data").glob("*")) if (exp / "data").is_dir() else []
     up = [p.name for p in up if p.is_file() and not p.name.startswith("~$")]
     if up:
-        print("  <实验>/data :", up, "(运行时会自动镜像到 lab_report/data)")
+        print("  <实验>/data :", up)
     figs = list((exp / "lab_report" / "figures").glob("*"))
     print("  figures     :", len([p for p in figs if p.is_file()]))
     script = exp / "lab_report" / "scripts" / "generate_plots.py"
     print("  plots script:", "present" if script.exists() else "MISSING")
     pt, lt = preview_tex(exp), lab_tex(exp)
-    print("  preview report:", pt.relative_to(exp).as_posix() if pt else "MISSING (需先由 Skill 生成正文)")
-    print("  lab report    :", lt.relative_to(exp).as_posix() if lt else "MISSING (需先由 Skill 生成正文)")
+    print("  preview report:", pt.relative_to(exp).as_posix() if pt else "MISSING")
+    print("  lab report    :", lt.relative_to(exp).as_posix() if lt else "MISSING")
 
 
 def plots(exp: Path) -> int:
     stage_data(exp)
     script = exp / "lab_report" / "scripts" / "generate_plots.py"
     if not script.exists():
-        print("[plots] no generate_plots.py; skip (先由 Skill 生成数据处理脚本)")
+        print("[plots] 未找到 scripts/generate_plots.py，跳过绘图。")
         return 0
     return run([sys.executable, str(script)], exp / "lab_report")
 
@@ -234,7 +216,7 @@ def warn_log_version(exp: Path) -> None:
 def data_tables(exp: Path) -> int:
     """Render lab_report/data/*.csv into lab_report/tables/*.tex (booktabs).
 
-    Keeps appendix tables reproducible: edit the CSV, rerun, and the LaTeX
+    Keeps report tables reproducible: edit the CSV, rerun, and the LaTeX
     tables follow the data (the upstream workspace hand-copies them instead).
     Column widths are fitted to the text block (see make_data_tables.plan_columns):
     a natural-width tabular never breaks, it just runs off the paper, and LaTeX
@@ -249,7 +231,11 @@ def data_tables(exp: Path) -> int:
     if not (lab / "data").is_dir():
         print("[tables] no lab_report/data; skip")
         return 0
-    single = has_onecolumn(exp)
+    try:
+        single = has_onecolumn(exp)
+    except TemplateSelectionError as exc:
+        print(f"[tables] {exc}", file=sys.stderr)
+        return 2
     cmd = [sys.executable, str(gen), "--combined"]
     if single:
         cmd.append("--single")
@@ -268,12 +254,7 @@ def data_tables(exp: Path) -> int:
 
 
 def has_onecolumn(exp: Path) -> bool:
-    """True when the report body is single-column (\onecolumn).
-
-    Single column lets tables sit exactly where the text mentions them
-    (table[H] + tabular*{\textwidth}), which a twocolumn layout cannot do
-    for wide tables: table* can only go to the top of a page.
-    """
+    """Use the source or template record to select table width."""
     source = lab_tex(exp)
     if source is not None and "\\onecolumn" in load_with_inputs(source):
         return True
@@ -326,10 +307,10 @@ def check_tex(exp: Path) -> int:
     if not chk.exists():
         print("[check] check_report_tex.py not found next to runner; skip")
         return 0
-    targets = [p for p in (preview_tex(exp), lab_tex(exp)) if p is not None]
+    targets = report_sources(exp)
     if not targets:
-        print("[check] no .tex to check; skip")
-        return 0
+        print(f"[check] 未找到报告源文件：{exp}")
+        return 1
     rc = 0
     for p in targets:
         code = run([sys.executable, str(chk), str(p)], exp)
@@ -346,13 +327,9 @@ def pdf_geometry(exp: Path) -> int:
     chk = Path(__file__).resolve().parent / "check_pdf_geometry.py"
     dist = Path(__file__).resolve().parent / "check_float_distance.py"
     inline = Path(__file__).resolve().parent / "check_inline_distance.py"
-    lab = exp / "lab_report"
-    pdfs = [p for p in (lab / "lab_report.pdf", lab / "preview_report.pdf") if p.exists()]
-    if not pdfs:
-        print("[pdf-geo] 尚未生成 PDF；跳过版式检查")
-        return 0
     rc = 0
-    for p in pdfs:
+    for tex in report_sources(exp):
+        p = tex.with_suffix(".pdf")
         if chk.exists():
             code = run([sys.executable, str(chk), str(p)], exp)
             rc = code or rc
@@ -366,7 +343,7 @@ def pdf_geometry(exp: Path) -> int:
 
 
 def needs_bibtex(tex: Path) -> bool:
-    """True when the document needs a real BibTeX run.
+    r"""True when the document needs a real BibTeX run.
 
     Triggers on \bibliography{}/\bibreference (external .bib), or on \cite when a
     .bib file sits next to the .tex. A manual thebibliography environment never
@@ -505,8 +482,8 @@ def lecture_guard(ws: Path, exp: Path, name: str, force: bool) -> str | None:
         m_lec = re.search(r"源讲义 SHA-256：\s*([0-9a-fA-F]{64})", norm)
         if m_lec and sha256(src) != m_lec.group(1).lower():
             return (
-                "❌ 讲义已更新，但 .tex 正文仍为旧版本。\n"
-                f"请先运行 /build_lab --experiment {name} 重新生成正文，再执行编译。"
+                f"讲义与 generation_log.md 记录的 SHA-256 不符：{src.name}。"
+                "请核对讲义变动和相关正文，更新记录后再编译。"
             )
     # .tex staleness is ALWAYS checked (never skipped just because the lecture is missing).
     m_tex = re.search(r"lab_report\.tex SHA-256：\s*([0-9a-fA-F]{64})", norm)
@@ -520,8 +497,8 @@ def lecture_guard(ws: Path, exp: Path, name: str, force: bool) -> str | None:
         stale.append(prev.name)
     if stale:
         return (
-            "❌ 预习报告或实验报告正文已过期（" + "、".join(stale) + "）。\n"
-            f"请先运行 /build_lab --experiment {name} 重新生成正文，再执行编译。"
+            "源文件与 generation_log.md 记录的 SHA-256 不符：" + "、".join(stale)
+            + "。请核对修改并更新记录后再编译。"
         )
     return None
 
@@ -532,30 +509,28 @@ def compile_all(exp: Path, ws: Path, name: str, force: bool) -> int:
     if err:
         print("[compile-guard] " + err)
         return 1
+    targets = report_sources(exp)
+    if not targets:
+        print(f"[compile] 未找到报告源文件：{exp}")
+        return 1
     ok = True
-    found = False
-    for tex in (preview_tex(exp), lab_tex(exp)):
-        if tex is None:
-            continue
-        found = True
+    for tex in targets:
         ok = compile_tex(tex) == 0 and ok
-    if not found:
-        print("[compile] 报告 .tex 缺失；跳过（先由 Skill 生成 LaTeX 正文）")
     return 0 if ok else 1
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Lab Workflow Generator runner")
-    parser.add_argument("--workspace", default=".", help="workspace root (default: cwd)")
-    parser.add_argument("--experiment", help="experiment folder name; omit when running inside the experiment folder (folder name is used)")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--workspace", default=".", help="工作区根目录，默认当前目录")
+    parser.add_argument("--experiment", help="实验目录名。在实验目录中运行时可省略")
     parser.add_argument(
         "--stage",
         choices=["scaffold", "status", "ocr", "plots", "tables", "check", "compile", "all"],
         default="all",
-        help="stage to run (default: all)",
+        help="默认 all 包含建稿。只检查或编译已有文件用 check 或 compile",
     )
-    parser.add_argument("--force", action="store_true", help="skip lecture-hash guard and force regeneration/compile")
-    parser.add_argument("--template", help="模板 01–06 或注册别名；新报告先询问并明确选择，已有报告沿用记录")
+    parser.add_argument("--force", action="store_true", help="编译时跳过讲义和源文件的哈希校验")
+    parser.add_argument("--template", help="新建实验报告所选的模板编号 01–06 或别名")
     parser.add_argument("--list-templates", action="store_true", help="列出可选模板后退出，不创建实验目录")
     args = parser.parse_args()
 
@@ -569,15 +544,21 @@ def main() -> int:
 
     ws = Path(args.workspace).resolve()
     name = args.experiment or ws.name          # in-place: --workspace IS the experiment folder
-    try:
-        exp = scaffold(ws, name, args.template)
-    except (TemplateSelectionError, OSError) as exc:
-        print(f"[template] ERROR: {exc}", file=sys.stderr)
-        return 2
-
-    if args.stage in ("scaffold", "all"):
+    # Standalone stages must work for a preview without a lab report or a template.
+    exp = experiment_dir(ws, name) if args.experiment else ws
+    if args.stage == "status":
+        status(exp)
+        return 0
+    if args.stage in ("scaffold", "all") or args.template is not None:
+        try:
+            exp = scaffold(ws, name, args.template)
+        except (TemplateSelectionError, OSError) as exc:
+            print(f"[template] ERROR: {exc}", file=sys.stderr)
+            return 2
         print("[stage] scaffold done")
-    if args.stage in ("status", "all"):
+    elif not exp.is_dir():
+        parser.error(f"找不到实验目录：{exp}")
+    if args.stage == "all":
         status(exp)
     rc = 0
     if args.stage in ("ocr", "all"):
@@ -600,7 +581,6 @@ def main() -> int:
             rc = c or rc
         else:
             print("[pdf-geo] 本轮编译失败；不检查可能残留的旧 PDF。")
-    print("[done] 文本正文(.tex)需由 /build_lab 的 Skill 流程生成；本脚本负责确定性步骤。")
     return rc
 
 

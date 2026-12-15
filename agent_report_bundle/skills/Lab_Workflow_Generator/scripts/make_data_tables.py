@@ -403,7 +403,7 @@ def main():
         extra = ("（截断 %d 行）" % dropped) if dropped else ""
         print("[tables] %-34s -> %s  (%d 行%s)" % (fn, sn + ".tex", n, extra))
         if n > 20:
-            print("[tables] WARN  %s 有 %d 行（>20）：建议拆分或移入附录" % (fn, n))
+            print("[tables] WARN  %s 有 %d 行（>20）：请拆分或节选，完整数据留在本地" % (fn, n))
     for fn in skipped:
         print("[tables] skip empty: %s" % fn)
 

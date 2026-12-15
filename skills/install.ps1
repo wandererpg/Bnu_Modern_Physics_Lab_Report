@@ -92,7 +92,6 @@ Write-Host ""
 Write-Host "下一步：" -ForegroundColor Cyan
 Write-Host "  1) 新开一个会话（Skill 列表在会话启动时加载，不重启看不到）；"
 Write-Host "  2) 自检环境： python `"$pkgRoot\verify_install.py`" --skills-dir `"$SkillsDir`""
-Write-Host "  3) 端到端冒烟测试： python `"$pkgRoot\verify_install.py`" --demo"
 Write-Host ""
 if ($skipped.Count -gt 0) {
     Write-Host ("注意：{0} 未安装（已存在同名目录）。" -f ($skipped -join "、")) -ForegroundColor Yellow

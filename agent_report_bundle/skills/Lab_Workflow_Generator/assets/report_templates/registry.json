@@ -16,7 +16,7 @@
       "source": "template_01_thu.tex",
       "columns": 2,
       "journal": null,
-      "description": "传统课程双栏，居中题头、首页中文摘要、双横线分隔；稳定 ctexart 底座。11pt、1.5 倍行距。 所有信息和正文均在单个 lab_report.tex 中编辑。",
+      "description": "双栏，居中题头，双横线分隔。11 pt，1.5 倍行距。",
       "layout": "two-column",
       "category": "经典课程双栏",
       "content_model": "single-source"
@@ -36,7 +36,7 @@
       "source": "template_02_physical_review.tex",
       "columns": 2,
       "journal": "Physical Review (APS)",
-      "description": "紧凑学术双栏，首页中文摘要、细栏间线；稳定 ctexart 底座。10pt、1.3 倍行距。 所有信息和正文均在单个 lab_report.tex 中编辑。",
+      "description": "紧凑双栏，栏间细线。10 pt，1.3 倍行距。",
       "source_urls": [
         "https://journals.aps.org/revtex",
         "https://journals.aps.org/revtex/revtex-faq"
@@ -60,7 +60,7 @@
       "source": "template_03_nature.tex",
       "columns": 2,
       "journal": "Nature",
-      "description": "杂志式混合布局，大标题、浅色摘要区；引言单栏，原理起同页双栏，英文摘要和附录恢复单栏。11pt、1.5 倍行距。 所有信息和正文均在单个 lab_report.tex 中编辑。",
+      "description": "大标题、浅色摘要，引言单栏，原理起双栏，英文摘要恢复单栏。11 pt，1.5 倍行距。",
       "source_urls": [
         "https://www.nature.com/nature/for-authors/formatting-guide"
       ],
@@ -83,7 +83,7 @@
       "source": "template_04_applied_physics_letters.tex",
       "columns": 1,
       "journal": "Applied Physics Letters (AIP)",
-      "description": "单栏技术简报，浅色题头、无首行缩进、段落留白，适合宽幅图表。11pt、1.5 倍行距。 所有信息和正文均在单个 lab_report.tex 中编辑。",
+      "description": "单栏，浅色题头，无首行缩进，段间留白。11 pt，1.5 倍行距。",
       "source_urls": [
         "https://publishing.aip.org/resources/researchers/author-instructions/"
       ],
@@ -106,7 +106,7 @@
       "source": "template_05_journal_of_physics.tex",
       "columns": 1,
       "journal": "Journal of Physics (IOP)",
-      "description": "题头与中文摘要独立一页，正文单栏，较大字号与行距。12pt、1.5 倍行距。 所有信息和正文均在单个 lab_report.tex 中编辑。",
+      "description": "单栏，题头与中文摘要独立成页。12 pt，1.5 倍行距。",
       "source_urls": [
         "https://publishingsupport.iopscience.iop.org/questions/latex-template/"
       ],
@@ -130,7 +130,7 @@
       "source": "template_06_he_ne.tex",
       "columns": 1,
       "journal": null,
-      "description": "黑白单栏课程样式，居中摘要标题、题目页眉、就地图表；Fandol 字体。11pt、1.5 倍行距。 所有信息和正文均在单个 lab_report.tex 中编辑。",
+      "description": "黑白单栏，题目页眉，就地图表。11 pt，1.5 倍行距。",
       "layout": "one-column-native-course",
       "category": "黑白单栏课程报告",
       "layout_version": 1,

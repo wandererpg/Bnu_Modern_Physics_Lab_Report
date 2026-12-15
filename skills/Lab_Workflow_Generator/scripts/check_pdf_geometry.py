@@ -1,31 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""PDF 版式守卫（编译后）：LaTeX 不会因为内容排到纸外而报错。
+"""检查 PDF 的越界、重叠、线条穿字、图内字号和位图分辨率。
 
-实测教训
---------
-一次真实运行里，一张 10 列表格的横线右端量到 x1=1025.6pt，而 A4 纸宽只有
-595.3pt —— 约 430pt（15cm）的内容被排到纸外、读者完全看不到；同一份 PDF 里
-矢量图被缩小到 0.62 倍后，图内文字只剩 6.0–7.9pt（正文 10.5pt）；首页"数据说明"
-灰框的下边框还从摘要第一行文字中穿过。三种毛病编译全部 exit=0，日志里只有埋在
-深处的 Overfull hbox。所以版式必须直接量成品 PDF，而不是相信编译返回码。
-
-检查项
-------
-  FATAL  元素越出纸面（一定会被切掉）
-  WARN   元素越出正文版心（出血到页边距）
-  WARN   通栏长行相互重叠（例如首页"数据说明"框与摘要压在一起）
-  WARN   框线/表格线从文字中穿过
-  WARN   图内文字过小（<8pt 的小字行成簇且带图形笔画）——矢量图缩小后字号一起缩
-  WARN   位图有效分辨率 <150dpi（打印发虚）
-
-用法
-----
-    python check_pdf_geometry.py lab_report.pdf
-    python check_pdf_geometry.py lab_report.pdf --strict   # 警告也算失败
-    python check_pdf_geometry.py lab_report.pdf --json out.json
-
-依赖 PyMuPDF（fitz）；缺失时打印提示并以 0 退出，绝不阻断流程。
+越出纸面为 FATAL。--strict 将警告也视为失败。--json 可写入检查结果。
+缺少 PyMuPDF 时提示并跳过检查。
 """
 import argparse
 import json
@@ -149,6 +127,14 @@ def analyse(pdf):
         pages.append((page, _lines(page)))
     left = min(lefts) if lefts else 0.0
     right = max(rights) if rights else 0.0
+    # 短稿的行尾众数可能落在小标题上。若只测到左半页，或有正文行印证
+    # 对称页边距，按左边距补足右界。越出纸面的检查仍以实际纸宽为准。
+    if 0 < left < right:
+        width = doc[0].rect.width
+        mirror = width - left
+        if right < mirror and (right <= width / 2 or any(
+                abs(bb[2] - mirror) <= 1 for _, lines in pages for bb, _, _ in lines)):
+            right = mirror
     text_w = right - left
     # 双栏版心：左栏右边界（取"起于左半页的行"的右界众数）与右栏左边界
     lc = [_mode([bb[2] for bb, _t, _s in ln if bb[0] < 0.45 * right])
