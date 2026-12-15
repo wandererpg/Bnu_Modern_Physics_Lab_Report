@@ -66,8 +66,8 @@
     {
       "path": "report.md",
       "source": "report.md",
-      "bytes": 7453,
-      "sha256": "a4250e9a5ac6e226960cd2ee11df8d4308e97d973ea222f006a11438229e88ec"
+      "bytes": 9686,
+      "sha256": "6a2b919f44248afd1ac25b4c6db32e54179d8b0ce164b2d52051b7558431afba"
     },
     {
       "path": "skills/Lab_Workflow_Generator/assets/aps_template/LICENSE",
@@ -318,14 +318,14 @@
     {
       "path": "skills/Lab_Workflow_Generator/references/report.md",
       "source": "report.md",
-      "bytes": 7453,
-      "sha256": "a4250e9a5ac6e226960cd2ee11df8d4308e97d973ea222f006a11438229e88ec"
+      "bytes": 9686,
+      "sha256": "6a2b919f44248afd1ac25b4c6db32e54179d8b0ce164b2d52051b7558431afba"
     },
     {
       "path": "skills/Lab_Workflow_Generator/references/运行规范.md",
       "source": "运行规范.md",
-      "bytes": 1629,
-      "sha256": "bd133f1dd41811a75e23405ba13ddcf2c922bb24a12f8518f7f7709cde4b38ba"
+      "bytes": 1780,
+      "sha256": "4f3f06974f80ff8a834dfd0534b4cab706a6b239270e679714903c847a459e35"
     },
     {
       "path": "skills/Lab_Workflow_Generator/scripts/check_float_distance.py",
@@ -378,8 +378,8 @@
     {
       "path": "运行规范.md",
       "source": "运行规范.md",
-      "bytes": 1629,
-      "sha256": "bd133f1dd41811a75e23405ba13ddcf2c922bb24a12f8518f7f7709cde4b38ba"
+      "bytes": 1780,
+      "sha256": "4f3f06974f80ff8a834dfd0534b4cab706a6b239270e679714903c847a459e35"
     }
   ]
 }
